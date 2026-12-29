@@ -167,6 +167,29 @@
       background: $dark-1
       box-shadow: 0 0 calc(#{$card-width} * .05) calc(#{$card-width} * .05) $dark-1
 
+    .hint
+      position: relative
+      margin-top: .75rem
+      padding: .75rem 1rem
+      background: $dark-3
+      border-radius: $radius
+      font-family: $font-lato
+      font-size: .75rem
+      line-height: 1.45
+      color: $light-text-primary
+
+      .text
+        white-space: pre-wrap
+        overflow-wrap: break-word
+
+      .title
+        margin-bottom: .35rem
+        font-weight: 700
+        color: $green-solid
+
+      &.failed .title
+        color: $red-solid
+
     .message
       position: relative
       margin-top: .35rem

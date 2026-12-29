@@ -15,6 +15,10 @@
         testResults,
         checkInProgress,
 
+        hint,
+        hintError,
+        hintInProgress,
+
         content: {
           categories,
           solved: user.solved,
@@ -23,6 +27,7 @@
       }"
       v-on:input="onInput"
       v-on:solutionCheck="solutionCheck"
+      v-on:hint="getHint"
     ></editor>
 
     <solved-modal

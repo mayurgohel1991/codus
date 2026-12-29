@@ -9,6 +9,9 @@ export default {
     saveStatus: 'unsaved',
     checkInProgress: false,
     solvedModalOpen: false,
+    hint: '',
+    hintError: '',
+    hintInProgress: false,
   }),
 
   computed: {
@@ -53,7 +56,7 @@ export default {
   },
 
   methods: {
-    ...mapActions(['fetchContent', 'fetchSolution', 'saveSolution', 'checkSolution']),
+    ...mapActions(['fetchContent', 'fetchSolution', 'saveSolution', 'checkSolution', 'fetchHint']),
 
     /* eslint-disable max-len */
     onInput(value) {
@@ -95,8 +98,31 @@ export default {
       if (this.solved && !wasSolved) setTimeout(() => { this.solvedModalOpen = true; }, 500);
     },
 
+    async getHint() {
+      if (!this.fetched || this.hintInProgress) return;
+      const { category, problemName: problem, code } = this;
+      // Only pass along an error if it came from the code that's in the editor now
+      const error = this.testResults.code === code ? this.testResults.error : null;
+      // Ignore the result if the user has moved on to another problem
+      const isCurrent = () => this.category === category && this.problemName === problem;
+
+      this.hintInProgress = true;
+      this.hint = '';
+      this.hintError = '';
+      try {
+        const hint = await this.fetchHint({ category, problem, code, error });
+        if (isCurrent()) this.hint = hint;
+      } catch (e) {
+        if (isCurrent()) this.hintError = typeof e === 'string' ? e : 'Could not get a hint right now';
+      }
+      if (isCurrent()) this.hintInProgress = false;
+    },
+
     async init() {
       this.fetched = false;
+      this.hint = '';
+      this.hintError = '';
+      this.hintInProgress = false;
       await this.$root.fetchPromise;
       if (!this.contentFetched) this.fetchContent();
       await this.fetchSolution({ category: this.category, problem: this.problemName });

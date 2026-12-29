@@ -7,6 +7,10 @@ in response to authenticated user requests coming from the [client app](https://
 # Development
 `codus-engine` depends on having a MongoDB server running as well as having a correctly-configured Auth0 account. In its default configuration, Codus will run pointing at the instance of `codus-engine` that's configured and running on `codus.io`.
 
+`codus-engine` runs on Node 22. Hints are written by Claude through the
+[Claude API](https://platform.claude.com), which needs credentials: set `ANTHROPIC_API_KEY` in `.env`.
+Everything else works without it.
+
 
 # API documentation
 The Codus Engine exposes a web interface for reading and manipulating data.
@@ -204,4 +208,13 @@ curl -H "Authorization: Bearer ACCESS_TOKEN_HERE" https://engine.codus.io/api/ch
   ],
   "pass": true
 }
+```
+
+##### `POST /user/solutions/[category]/[problemName]/hint` *requires Authorization*
+Asks Claude for a hint on the given code. `error` is optional. Limited to 20 hints per user per hour
+```bash
+curl -X POST -H "Authorization: Bearer ACCESS_TOKEN_HERE" -H "Content-Type: application/json" -d '{ "code": "CODE_HERE", "error": "ERROR_HERE" }' https://engine.codus.io/api/user/solutions/warmup/Sum/hint
+```
+```json
+{ "data": { "hint": "Look at what your method returns when both numbers are negative." } }
 ```

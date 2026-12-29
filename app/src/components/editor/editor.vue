@@ -30,6 +30,17 @@
           v-tippy="{ delay: [400, 0] }"
           v-bind:title="`Run <kbd>${$nativizeShortcut('mod+Enter')}</kbd>`"
         />
+        <!-- Hint button -->
+        <template v-if="!readOnly">
+          <spinner v-if="hintInProgress"></spinner>
+          <icon-help-circle
+            v-else
+            class="button"
+            v-on:click="$emit('hint')"
+            v-tippy="{ delay: [400, 0] }"
+            title="Get a hint from Claude"
+          />
+        </template>
         <!-- Find/replace button -->
         <icon-search
           class="button"
@@ -80,6 +91,11 @@
             v-bind:problem="problem"
             v-bind:progress="progress"
           ></problem-overview-card>
+
+          <div class="hint" v-if="hint || hintError" v-bind:class="{ failed: hintError }">
+            <div class="title">Hint from Claude</div>
+            <div class="text">{{ hintError || hint }}</div>
+          </div>
 
           <div class="message" v-bind:class="{ run: testResults.tests.length }">
             <div class="title">Tests</div>

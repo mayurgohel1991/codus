@@ -25,6 +25,7 @@ const iconNames = [
   'FileTextIcon',
   'FilePlusIcon',
   'FolderIcon',
+  'HelpCircleIcon',
   'HomeIcon',
   'InboxIcon',
   'LogOutIcon',

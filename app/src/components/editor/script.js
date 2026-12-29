@@ -17,6 +17,10 @@ export default {
     testResults: Object,
     checkInProgress: Boolean,
 
+    hint: String,
+    hintError: String,
+    hintInProgress: Boolean,
+
     content: {
       type: Object,
       validator: value => value

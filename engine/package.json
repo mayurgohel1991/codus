@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/codus-app/codus-engine#readme",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "auth0": "^2.20.0",
     "aws-sdk": "^2.528.0",
     "body-parser": "^1.19.0",

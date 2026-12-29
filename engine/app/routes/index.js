@@ -2,6 +2,7 @@ const keystone = require('keystone');
 const auth0 = require('../auth');
 
 const { categories, problems, userSolutions } = require('./problems');
+const hints = require('./hints');
 const users = require('./user');
 const {
   fetchUser,
@@ -19,6 +20,7 @@ const routes = {
     problems,
     users,
     userSolutions,
+    hints,
     classroom: { instructor: instructorRoutes, student: studentRoutes },
   },
 };
@@ -58,6 +60,7 @@ module.exports = (app) => {
   app.get('/api/user/solutions/:category/:problem', auth0(), routes.api.userSolutions.get);
   app.put('/api/user/solutions/:category/:problem', auth0(), routes.api.userSolutions.put);
   app.get('/api/user/solutions/:category/:problem/check', auth0(), routes.api.userSolutions.check);
+  app.post('/api/user/solutions/:category/:problem/hint', auth0(), routes.api.hints.post);
 
   // '/users' endpoints return information about other users
 

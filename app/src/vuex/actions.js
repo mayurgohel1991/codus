@@ -83,6 +83,15 @@ export default {
     commit('updateTestResults', { problem, category, tests, error, code: solution.code });
   },
 
+  // Ask Claude for a hint. Hints aren't stored
+  async fetchHint(_, { problem, category, code, error }) {
+    const { hint } = await api.post({
+      endpoint: `user/solutions/${category}/${problem}/hint`,
+      body: { code, ...error && { error } },
+    });
+    return hint;
+  },
+
   async fetchUser({ commit }, { username }) {
     const { name, role, picture, solutionProgress } = await api.get({
       endpoint: `users/${username}`,
